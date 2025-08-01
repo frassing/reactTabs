@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.appContainer {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3em;
+  min-height: 100vh;
+  background-color: #1d1d1d;
+  color: #f2f2f2;
+}
+
+.appContainer h1 {
+  font-size: 2.8em;
+  letter-spacing: .07em;
+  text-shadow: 1px 3px 3px #111111;
+  transition: color .2s;
+  margin-bottom: 4px;
+}
+
+.appContainer h1:hover {
+  color: #557bec;
+}
+
+.appContainer h1+p {
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.contentContainer {
+  background-color: #303031;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 2px 5px 8px rgba(0,0,0,.3);
+  width: 600px;
+}
+
+.contentContainer menu {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.contentContainer .tab-btn {
+  background-color: #1d1d1d;
+  border: none;
+  padding: 10px 20px;
+  color: #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.contentContainer .tab-btn:hover {
+  background-color: #414040;
+}
+
+.tab-btn.active {
+  background-color: #05448b;
+}
+
+.content-list {
+  list-style: inside;
+}
+
+.content-list li {
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .appContainer {
+    flex-direction: row;
+  }
+}
