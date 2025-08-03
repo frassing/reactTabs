@@ -10,8 +10,7 @@ const tabs = [
       "Facilita a criação de interfaces de usuário complexas e interativas",
       "É poderoso e flexível",
       "Possui um ecossistema muito ativo e versátil",
-    ],
-    isActive: true,
+    ]
   },
   {
     label: 'Recursos principais',
@@ -21,8 +20,7 @@ const tabs = [
       "Estado",
       "Hooks (ex.: useEffect())",
       "Renderização dinâmica",
-    ],
-    isActive: false,
+    ]
   },
   {
     label: 'Recursos relacionados',
@@ -31,19 +29,13 @@ const tabs = [
       "Página oficial (react.dev)",
       "Next.js (Framework Fullstack)",
       "React Native (construa aplicativos móveis nativos com React",
-    ],
-    isActive: false,
+    ]
   },
 ]
 
 function App() {
+  // Estado para monitorar o Índice da "tab" clicada 
   const [activeIndex, setActiveIndex] = useState(0)
-
-  function handleClick(index) {
-    setActiveIndex(index)
-    tabs.forEach((btn) => btn.isActive = false)
-    tabs[index].isActive = true
-  }
 
   return (
     <div className='appContainer'>
@@ -53,16 +45,19 @@ function App() {
       </header>
       <div className='contentContainer'>
         <menu>
-          {tabs.map((tab, index) => (
-            <button 
-              className={`tab-btn ${tab.isActive? 'active' : ''}`} 
-              key={tab.id} 
-              onClick={() => {handleClick(index)}}>
-                {tab.label}
+          {/* Renderizar botões do menu a partir dos itens no array tabs */}
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => { setActiveIndex(tab.id) }}   // atualiza o "índice ativo" com o id do botão clicado
+              className={`tab-btn ${activeIndex == tab.id ? 'active' : ''}`}   // adiciona a classe "active" ao botão que tem o mesmo id do estado "índice ativo"
+            >
+              {tab.label}
             </button>
           ))}
         </menu>
         <ul className='content-list'>
+          {/* No array "tabs", na posição do botão ativo, acessar o array "content" e transformar cada item em um li */}
           {tabs[activeIndex].content.map((item, idx) => (
             <li key={idx}>{item}</li>
           ))}

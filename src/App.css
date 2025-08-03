@@ -35,16 +35,17 @@
 
 .contentContainer {
   background-color: #303031;
-  padding: 20px;
+  padding: 16px;
   border-radius: 10px;
   box-shadow: 2px 5px 8px rgba(0,0,0,.3);
-  width: 600px;
+  max-width: 600px;
+  width: 90%;
 }
 
 .contentContainer menu {
   display: flex;
-  gap: 20px;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 8px;
   margin-bottom: 30px;
 }
 
@@ -63,7 +64,7 @@
   background-color: #414040;
 }
 
-.tab-btn.active {
+.tab-btn.active, .tab-btn.active:focus {
   background-color: #05448b;
 }
 
@@ -72,11 +73,18 @@
 }
 
 .content-list li {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 @media (min-width: 768px) {
   .appContainer {
     flex-direction: row;
+    padding: 12px;
+  }
+
+  .contentContainer menu {
+    flex-direction: row;
+    gap: 20px;
+    justify-content: space-between;
   }
 }
